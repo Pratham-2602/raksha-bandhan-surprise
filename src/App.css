@@ -1,0 +1,80 @@
+/* App Layout, Audio Control & Navigation CSS */
+
+.scrapbook-app {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  padding: 40px 10px 20px;
+}
+
+/* Audio Toggle Floating Button */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper-cream);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.1) rotate(5deg);
+  background: var(--soft-peach);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Scrapbook Progress Steps Bar */
+.scrapbook-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  background: var(--paper-cream);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 2px dashed var(--border-color);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+
+.progress-step {
+  font-size: 1.1rem;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+  filter: grayscale(80%);
+}
+
+.progress-step.active {
+  opacity: 1;
+  transform: scale(1.25);
+  filter: grayscale(0%);
+}
+
+.progress-line {
+  color: var(--warm-orange);
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+/* Confetti container overrides */
+canvas {
+  pointer-events: none;
+  z-index: 999;
+}
